@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243E">
+  <meta name="description" content="Entenda seus próximos passos no INSS com a Prev Soluções. Análise e orientação sobre aposentadoria, benefícios e pedidos negados.">
+  <title>Prev Soluções | Orientação previdenciária</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%2310243E'/%3E%3Ctext x='24' y='35' text-anchor='middle' font-size='32' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
+  <script defer src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --navy:#10243e; --cream:#fff8f1; --ink:#15283a;
+      --muted:#526171; --rose:#a33e59; --blush:#f5dee3;
+      --display:"DM Serif Display", Georgia, serif;
+      --body:Inter, system-ui, sans-serif;
+      --space:8px; --radius:8px;
+    }
+    *, *::before, *::after { box-sizing:border-box }
+    html { color-scheme:light; scroll-behavior:smooth }
+    body { margin:0; background:var(--cream); color:var(--ink); font:400 1rem/1.65 var(--body) }
+    h1,h2,h3,p { margin:0 }
+    h1,h2,h3 { font-family:var(--display); font-weight:400; line-height:1.02; text-wrap:balance }
+    p { text-wrap:pretty }
+    a { color:inherit }
+    a:focus-visible { outline:3px solid var(--rose); outline-offset:5px }
+    .wrap { width:min(1160px, calc(100% - clamp(40px, 10vw, 144px))); margin-inline:auto }
+    .skip { position:fixed; inset-block-start:8px; inset-inline-start:8px; z-index:2; transform:translateY(-150%); padding:12px; background:var(--cream) }
+    .skip:focus { transform:none }
+    .top { border-block-end:1px solid color-mix(in srgb,var(--navy) 16%,transparent) }
+    .top .wrap { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:16px }
+    .brand { font:400 clamp(1.4rem,3vw,1.82rem)/1 var(--display); letter-spacing:-.035em }
+    .brand span { color:var(--rose) }
+    .top-note { color:var(--muted); font-size:.82rem; font-weight:600; text-align:end }
+    .hero { padding-block:clamp(56px,9vw,132px); display:grid; gap:32px; align-items:center }
+    .kicker { color:var(--rose); font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-block-end:16px }
+    h1 { font-size:clamp(2.9rem,6.8vw,6.6rem); letter-spacing:-.05em; max-width:12ch }
+    h1 span { color:var(--rose) }
+    .lede { margin-block:24px 32px; max-width:47ch; color:var(--muted); font-size:clamp(1rem,1.55vw,1.2rem) }
+    .cta { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:52px; padding:12px 20px; border-radius:var(--radius); background:var(--navy); color:var(--cream); font-weight:700; text-decoration:none; transition:background .2s,transform .2s }
+    .cta svg { width:16px; height:16px; flex:none }
+    .cta:hover { background:var(--rose); transform:translateY(-2px) }
+    .art { display:none; aspect-ratio:1; border-radius:160px 160px 16px 16px; background:var(--blush); position:relative; overflow:hidden; isolation:isolate }
+    .art::before,.art::after { content:""; position:absolute; border:1px solid color-mix(in srgb,var(--rose) 50%,transparent); border-radius:50%; width:82%; aspect-ratio:1 }
+    .art::before { inset:22% auto auto -5% }
+    .art::after { inset:6% -10% auto auto }
+    .art span { position:absolute; inset:0; display:grid; place-items:center; font:400 clamp(7rem,22vw,18rem)/1 var(--display); color:var(--navy); transform:translateY(-3%); }
+    .section { border-block-start:1px solid color-mix(in srgb,var(--navy) 16%,transparent); padding-block:clamp(48px,7vw,100px) }
+    h2 { font-size:clamp(2.2rem,5vw,4.5rem); letter-spacing:-.04em }
+    .cards { margin-block-start:32px; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)) }
+    .card { padding:24px; background:color-mix(in srgb,var(--blush) 32%,var(--cream)); border-block-start:2px solid var(--rose); border-radius:0 0 var(--radius) var(--radius) }
+    .card h3 { font-size:1.65rem; margin-block-end:12px }
+    .card p,.steps p { color:var(--muted) }
+    .steps { display:grid; gap:16px 48px; align-items:baseline }
+    .steps p { max-width:60ch }
+    .contact { background:var(--navy); color:var(--cream); padding-block:clamp(56px,8vw,108px) }
+    .contact p { margin-block:16px 26px; max-width:54ch }
+    .contact .cta { background:var(--blush); color:var(--navy) }
+    .contact .cta:hover { background:var(--cream) }
+    .contact a:focus-visible { outline-color:var(--blush) }
+    footer { padding-block:24px; color:var(--muted); font-size:.875rem }
+    footer .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 24px }
+    footer a { display:inline-flex; align-items:center; min-height:44px }
+    @media(min-width:760px) {
+      .hero { grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(24px,5vw,80px) }
+      .art { display:block }
+      .steps { grid-template-columns:1fr 1.35fr }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .reveal { transition:opacity .42s ease, transform .42s ease }
+      .reveal.pending { opacity:0; transform:translateY(12px) }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto }
+      *, *::before, *::after { transition:none!important }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap">
+      <p class="brand">Prev <span>Soluções</span></p>
+      <p class="top-note">Orientação previdenciária</p>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero wrap" aria-labelledby="titulo">
+      <div>
+        <p class="kicker">Aposentadorias e benefícios</p>
+        <h1 id="titulo">Entenda seus próximos passos <span>no INSS.</span></h1>
+        <p class="lede">A Prev Soluções oferece análise e orientação previdenciária para quem tem dúvidas sobre aposentadoria, benefícios ou um pedido já feito ao INSS.</p>
+        <a class="cta" data-position="hero" href="https://wa.me/5531996472176?text=Ol%C3%A1%21%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20o%20INSS.">Conversar pelo WhatsApp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </div>
+      <div class="art" aria-hidden="true"><span>P</span></div>
+    </section>
+    <section class="section wrap" aria-labelledby="servicos">
+      <h2 id="servicos">Como podemos ajudar</h2>
+      <div class="cards">
+        <article class="card reveal"><h3>Aposentadoria</h3><p>Entenda quais informações do seu histórico de trabalho e de contribuições precisam ser avaliadas.</p></article>
+        <article class="card reveal"><h3>Benefícios do INSS e BPC</h3><p>Tire dúvidas sobre pensão por morte, salário-maternidade, benefícios por incapacidade e BPC/LOAS.</p></article>
+        <article class="card reveal"><h3>Pedido negado</h3><p>Entenda o motivo informado pelo INSS e converse sobre os próximos passos.</p></article>
+      </div>
+    </section>
+    <section class="section steps wrap reveal" aria-labelledby="inicio">
+      <h2 id="inicio">Como começar</h2>
+      <p>Conte pelo WhatsApp se você está planejando a aposentadoria, precisa entender um benefício ou já recebeu uma resposta do INSS. Esse primeiro contato ajuda a identificar quais informações são relevantes para orientar seu caso.</p>
+    </section>
+    <section class="contact" aria-labelledby="contato">
+      <div class="wrap">
+        <h2 id="contato">Qual é a sua dúvida sobre o INSS?</h2>
+        <p>Envie uma mensagem para a Prev Soluções e conte em que etapa você está.</p>
+        <a class="cta" data-position="contact" href="https://wa.me/5531996472176?text=Ol%C3%A1%21%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20o%20INSS.">Conversar pelo WhatsApp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><span>Prev Soluções</span><a href="https://www.instagram.com/prevvsolucoes/">@prevvsolucoes</a></div>
+  </footer>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // Keep the inline icons available if the optional CDN cannot load.
+      if (window.lucide) {
+        document.querySelectorAll('.cta svg').forEach(icon => {
+          const replacement = document.createElement('i');
+          replacement.setAttribute('data-lucide', 'arrow-up-right');
+          replacement.setAttribute('aria-hidden', 'true');
+          icon.replaceWith(replacement);
+        });
+        window.lucide.createIcons({ attrs: { width: 16, height: 16 } });
+      }
+
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+        const items = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(({ target, isIntersecting }) => {
+            if (isIntersecting) {
+              target.classList.remove('pending');
+              observer.unobserve(target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        window.setTimeout(() => {
+          items.forEach(item => item.classList.remove('pending'));
+          observer.disconnect();
+        }, 2500);
+
+        items.forEach(item => {
+          if (item.getBoundingClientRect().top >= innerHeight) item.classList.add('pending');
+          observer.observe(item);
+        });
+      }
+
+      // Optional tag-manager hook. Display and navigation work with no tracking setup.
+      document.querySelectorAll('.cta').forEach(link => {
+        link.addEventListener('click', () => {
+          if (Array.isArray(window.dataLayer)) {
+            window.dataLayer.push({ event: 'whatsapp_click', cta_position: link.dataset.position });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
