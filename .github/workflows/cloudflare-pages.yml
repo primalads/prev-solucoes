@@ -1,0 +1,49 @@
+name: Publicar no Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, .github/workflows/cloudflare-pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      PAGES_PROJECT: prev-solucoes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Configurar projeto e publicar
+        shell: bash
+        run: |
+          if [[ -z "$CLOUDFLARE_ACCOUNT_ID" || -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "::error::Configure a variável CLOUDFLARE_ACCOUNT_ID e o secret CLOUDFLARE_API_TOKEN no GitHub."
+            exit 1
+          fi
+
+          project_url="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT"
+          status=$(curl --silent --show-error --output "$RUNNER_TEMP/pages-project.json" --write-out '%{http_code}' \
+            --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$project_url")
+
+          case "$status" in
+            200) ;;
+            404) npx --yes wrangler@4 pages project create "$PAGES_PROJECT" --production-branch main ;;
+            *) echo "::error::Cloudflare respondeu HTTP $status ao consultar o projeto."; exit 1 ;;
+          esac
+
+          mkdir -p dist
+          cp index.html dist/index.html
+          npx --yes wrangler@4 pages deploy dist --project-name "$PAGES_PROJECT" --branch main
